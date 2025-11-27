@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Asesmen Harian Matematika - Bangun Ruang Sisi Datar</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-group { margin-bottom: 10px; }
+        .soal { margin-bottom: 20px; }
+        .opsi { margin-left: 20px; }
+        .btn-submit { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        .btn-submit:hover { background-color: #45a049; }
+        .hasil { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h1>Asesmen Harian Matematika - Bangun Ruang Sisi Datar</h1>
+
+<form id="form-asesmen" onsubmit="submitForm(event)">
+
+    <div class="form-group">
+        <label for="noAbsen">No Absen:</label>
+        <input type="number" id="noAbsen" name="noAbsen" required>
+    </div>
+
+    <div class="form-group">
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" name="nama" required>
+    </div>
+
+    <div class="form-group">
+        <label for="kelas">Kelas:</label>
+        <input type="text" id="kelas" name="kelas" required>
+    </div>
+
+    <!-- Soal-soal -->
+    <div class="soal">
+        <p>1. Berapa banyak rusuk yang dimiliki kubus?</p>
+        <div class="opsi"><input type="radio" name="q1" value="A" required> A. 6</div>
+        <div class="opsi"><input type="radio" name="q1" value="B"> B. 8</div>
+        <div class="opsi"><input type="radio" name="q1" value="C"> C. 10</div>
+        <div class="opsi"><input type="radio" name="q1" value="D"> D. 12</div>
+    </div>
+
+    <div class="soal">
+        <p>2. Jaring-jaring balok terdiri dari ... persegi panjang.</p>
+        <div class="opsi"><input type="radio" name="q2" value="A"> A. 4</div>
+        <div class="opsi"><input type="radio" name="q2" value="B" required> B. 6</div>
+        <div class="opsi"><input type="radio" name="q2" value="C"> C. 8</div>
+        <div class="opsi"><input type="radio" name="q2" value="D"> D. 10</div>
+    </div>
+
+    <!-- Soal 3 - 25 akan ditambahkan sesuai distribusi kesulitan -->
+    <!-- Contoh tambahan soal mudah -->
+    <div class="soal">
+        <p>3. Volume kubus dengan panjang sisi 5 cm adalah ... cm³.</p>
+        <div class="opsi"><input type="radio" name="q3" value="A" required> A. 25</div>
+        <div class="opsi"><input type="radio" name="q3" value="B"> B. 50</div>
+        <div class="opsi"><input type="radio" name="q3" value="C"> C. 100</div>
+        <div class="opsi"><input type="radio" name="q3" value="D"> D. 125</div>
+    </div>
+
+    <div class="soal">
+        <p>4. Luas permukaan balok dengan panjang 8 cm, lebar 5 cm, dan tinggi 3 cm adalah ... cm².</p>
+        <div class="opsi"><input type="radio" name="q4" value="A"> A. 120</div>
+        <div class="opsi"><input type="radio" name="q4" value="B" required> B. 158</div>
+        <div class="opsi"><input type="radio" name="q4" value="C"> C. 180</div>
+        <div class="opsi"><input type="radio" name="q4" value="D"> D. 200</div>
+    </div>
+
+    <!-- Soal 5 -->
+    <div class="soal">
+        <p>5. Prisma segitiga memiliki ... sisi.</p>
+        <div class="opsi"><input type="radio" name="q5" value="A"> A. 3</div>
+        <div class="opsi"><input type="radio" name="q5" value="B" required> B. 5</div>
+        <div class="opsi"><input type="radio" name="q5" value="C"> C. 6</div>
+        <div class="opsi"><input type="radio" name="q5" value="D"> D. 9</div>
+    </div>
+
+    <!-- Soal 6 -->
+    <div class="soal">
+        <p>6. Banyak titik sudut pada limas persegi adalah ...</p>
+        <div class="opsi"><input type="radio" name="q6" value="A" required> A. 5</div>
+        <div class="opsi"><input type="radio" name="q6" value="B"> B. 6</div>
+        <div class="opsi"><input type="radio" name="q6" value="C"> C. 7</div>
+        <div class="opsi"><input type="radio" name="q6" value="D"> D. 8</div>
+    </div>
+
+    <!-- Soal 7 -->
+    <div class="soal">
+        <p>7. Sebuah kubus memiliki volume 216 cm³. Panjang rusuk kubus tersebut adalah ... cm.</p>
+        <div class="opsi"><input type="radio" name="q7" value="A"> A. 4</div>
+        <div class="opsi"><input type="radio" name="q7" value="B" required> B. 6</div>
+        <div class="opsi"><input type="radio" name="q7" value="C"> C. 8</div>
+        <div class="opsi"><input type="radio" name="q7" value="D"> D. 10</div>
+    </div>
+
+    <!-- Soal 8 -->
+    <div class="soal">
+        <p>8. Sebuah balok mempunyai panjang 10 cm, lebar 6 cm, dan tinggi 4 cm. Luas permukaan balok tersebut adalah ... cm².</p>
+        <div class="opsi"><input type="radio" name="q8" value="A"> A. 200</div>
+        <div class="opsi"><input type="radio" name="q8" value="B" required> B. 248</div>
+        <div class="opsi"><input type="radio" name="q8" value="C"> C. 260</div>
+        <div class="opsi"><input type="radio" name="q8" value="D"> D. 280</div>
+    </div>
+
+    <!-- Soal 9 -->
+    <div class="soal">
+        <p>9. Luas permukaan kubus dengan panjang rusuk 4 cm adalah ... cm².</p>
+        <div class="opsi"><input type="radio" name="q9" value="A"> A. 64</div>
+        <div class="opsi"><input type="radio" name="q9" value="B" required> B. 96</div>
+        <div class="opsi"><input type="radio" name="q9" value="C"> C. 128</div>
+        <div class="opsi"><input type="radio" name="q9" value="D"> D. 192</div>
+    </div>
+
+    <!-- Soal 10 -->
+    <div class="soal">
+        <p>10. Volume prisma segitiga dengan luas alas 30 cm² dan tinggi 12 cm adalah ... cm³.</p>
+        <div class="opsi"><input type="radio" name="q10" value="A"> A. 300</div>
+        <div class="opsi"><input type="radio" name="q10" value="B" required> B. 360</div>
+        <div class="opsi"><input type="radio" name="q10" value="C"> C. 400</div>
+        <div class="opsi"><input type="radio" name="q10" value="D"> D. 480</div>
+    </div>
+
+    <!-- Soal 11 -->
+    <div class="soal">
+        <p>11. Jika luas permukaan kubus adalah 294 cm², maka panjang rusuknya adalah ... cm.</p>
+        <div class="opsi"><input type="radio" name="q11" value="A"> A. 5</div>
+        <div class="opsi"><input type="radio" name="q11" value="B" required> B. 7</div>
+        <div class="opsi"><input type="radio" name="q11" value="C"> C. 9</div>
+        <div class="opsi"><input type="radio" name="q11" value="D"> D. 11</div>
+    </div>
+
+    <!-- Soal 12 -->
+    <div class="soal">
+        <p>12. Sebuah limas segiempat memiliki luas alas 64 cm² dan tinggi limas 9 cm. Volume limas tersebut adalah ... cm³.</p>
+        <div class="opsi"><input type="radio" name="q12" value="A"> A. 192</div>
+        <div class="opsi"><input type="radio" name="q12" value="B" required> B. 288</div>
+        <div class="opsi"><input type="radio" name="q12" value="C"> C. 384</div>
+        <div class="opsi"><input type="radio" name="q12" value="D"> D. 576</div>
+    </div>
+
+    <!-- Soal 13 -->
+    <div class="soal">
+        <p>13. Sebuah prisma segitiga mempunyai volume 240 cm³. Jika tinggi prisma 10 cm, maka luas alas prisma tersebut adalah ... cm².</p>
+        <div class="opsi"><input type="radio" name="q13" value="A"> A. 12</div>
+        <div class="opsi"><input type="radio" name="q13" value="B" required> B. 24</div>
+        <div class="opsi"><input type="radio" name="q13" value="C"> C. 36</div>
+        <div class="opsi"><input type="radio" name="q13" value="D"> D. 48</div>
+    </div>
+
+    <!-- Soal 14 -->
+    <div class="soal">
+        <p>14. Banyak sisi pada prisma segi lima adalah ...</p>
+        <div class="opsi"><input type="radio" name="q14" value="A"> A. 5</div>
+        <div class="opsi"><input type="radio" name="q14" value="B" required> B. 7</div>
+        <div class="opsi"><input type="radio" name="q14" value="C"> C. 8</div>
+        <div class="opsi"><input type="radio" name="q14" value="D"> D. 10</div>
+    </div>
+
+    <!-- Soal 15 -->
+    <div class="soal">
+        <p>15. Luas permukaan limas persegi dengan sisi alas 10 cm dan tinggi sisi tegak 12 cm adalah ... cm².</p>
+        <div class="opsi"><input type="radio" name="q15" value="A"> A. 340</div>
+        <div class="opsi"><input type="radio" name="q15" value="B" required> B. 360</div>
+        <div class="opsi"><input type="radio" name="q15" value="C"> C. 380</div>
+        <div class="opsi"><input type="radio" name="q15" value="D"> D. 400</div>
+    </div>
+
+    <!-- Soal Sedang -->
+    <div class="soal">
+        <p>16. Sebuah akuarium berbentuk balok memiliki panjang 120 cm, lebar 80 cm, dan tinggi 60 cm. Jika diisi air setinggi 40 cm, maka volume air dalam akuarium adalah ... liter.</p>
+        <div class="opsi"><input type="radio" name="q16" value="A"> A. 384</div>
+        <div class="opsi"><input type="radio" name="q16" value="B" required> B. 384.000</div>
+        <div class="opsi"><input type="radio" name="q16" value="C"> C. 576.000</div>
+        <div class="opsi"><input type="radio" name="q16" value="D"> D. 576</div>
+    </div>
+
+    <!-- Soal 17 -->
+    <div class="soal">
+        <p>17. Sebuah kubus besar dibagi menjadi 8 kubus kecil yang sama besar. Jika volume kubus kecil 8 cm³, maka panjang rusuk kubus besar adalah ... cm.</p>
+        <div class="opsi"><input type="radio" name="q17" value="A"> A. 2</div>
+        <div class="opsi"><input type="radio" name="q17" value="B" required> B. 4</div>
+        <div class="opsi"><input type="radio" name="q17" value="C"> C. 6</div>
+        <div class="opsi"><input type="radio" name="q17" value="D"> D. 8</div>
+    </div>
+
+    <!-- Soal 18 -->
+    <div class="soal">
+        <p>18. Sebuah limas persegi mempunyai volume 192 cm³ dan tinggi 12 cm. Luas alas limas tersebut adalah ... cm².</p>
+        <div class="opsi"><input type="radio" name="q18" value="A"> A. 24</div>
+        <div class="opsi"><input type="radio" name="q18" value="B" required> B. 48</div>
+        <div class="opsi"><input type="radio" name="q18" value="C"> C. 72</div>
+        <div class="opsi"><input type="radio" name="q18" value="D"> D. 96</div>
+    </div>
+
+    <!-- Soal 19 -->
+    <div class="soal">
+        <p>19. Sebuah prisma tegak segitiga memiliki alas berbentuk segitiga siku-siku dengan panjang sisi siku-sikunya 6 cm dan 8 cm. Jika tinggi prisma 15 cm, maka volume prisma tersebut adalah ... cm³.</p>
+        <div class="opsi"><input type="radio" name="q19" value="A"> A. 360</div>
+        <div class="opsi"><input type="radio" name="q19" value="B" required> B. 720</div>
+        <div class="opsi"><input type="radio" name="q19" value="C"> C. 1080</div>
+        <div class="opsi"><input type="radio" name="q19" value="D"> D. 1440</div>
+    </div>
+
+    <!-- Soal 20 -->
+    <div class="soal">
+        <p>20. Sebuah kerangka kubus terbuat dari kawat dengan panjang rusuk 10 cm. Jika 1 meter kawat harganya Rp 5.000, maka biaya kawat yang diperlukan untuk membuat 5 buah kerangka kubus adalah ...</p>
+        <div class="opsi"><input type="radio" name="q20" value="A"> A. Rp 9.000</div>
+        <div class="opsi"><input type="radio" name="q20" value="B" required> B. Rp 9.000</div>
+        <div class="opsi"><input type="radio" name="q20" value="C"> C. Rp 12.000</div>
+        <div class="opsi"><input type="radio" name="q20" value="D"> D. Rp 15.000</div>
+    </div>
+
+    <!-- Soal 21 -->
+    <div class="soal">
+        <p>21. Sebuah kotak mainan berbentuk kubus dengan panjang rusuk 30 cm akan diisi kubus kecil berukuran 5 cm. Berapa banyak kubus kecil yang dapat masuk ke dalam kotak tersebut?</p>
+        <div class="opsi"><input type="radio" name="q21" value="A"> A. 64</div>
+        <div class="opsi"><input type="radio" name="q21" value="B" required> B. 216</div>
+        <div class="opsi"><input type="radio" name="q21" value="C"> C. 343</div>
+        <div class="opsi"><input type="radio" name="q21" value="D"> D. 512</div>
+    </div>
+
+    <!-- Soal Sulit -->
+    <div class="soal">
+        <p>22. Sebuah limas persegi mempunyai luas permukaan 384 cm². Jika panjang sisi alasnya 12 cm, maka tinggi sisi tegak limas adalah ... cm.</p>
+        <div class="opsi"><input type="radio" name="q22" value="A"> A. 10</div>
+        <div class="opsi"><input type="radio" name="q22" value="B" required> B. 12</div>
+        <div class="opsi"><input type="radio" name="q22" value="C"> C. 14</div>
+        <div class="opsi"><input type="radio" name="q22" value="D"> D. 16</div>
+    </div>
+
+    <!-- Soal 23 -->
+    <div class="soal">
+        <p>23. Sebuah prisma segiempat memiliki alas persegi dengan sisi 8 cm. Jika volume prisma 640 cm³, maka luas permukaan prisma adalah ... cm².</p>
+        <div class="opsi"><input type="radio" name="q23" value="A"> A. 448</div>
+        <div class="opsi"><input type="radio" name="q23" value="B" required> B. 480</div>
+        <div class="opsi"><input type="radio" name="q23" value="C"> C. 512</div>
+        <div class="opsi"><input type="radio" name="q23" value="D"> D. 544</div>
+    </div>
+
+    <!-- Soal 24 -->
+    <div class="soal">
+        <p>24. Sebuah akuarium berbentuk balok dengan ukuran panjang 1 m, lebar 60 cm, dan tinggi 80 cm. Jika diisi air hingga 75% volumenya, maka volume air dalam akuarium adalah ... liter.</p>
+        <div class="opsi"><input type="radio" name="q24" value="A"> A. 360</div>
+        <div class="opsi"><input type="radio" name="q24" value="B" required> B. 480</div>
+        <div class="opsi"><input type="radio" name="q24" value="C"> C. 560</div>
+        <div class="opsi"><input type="radio" name="q24" value="D"> D. 640</div>
+    </div>
+
+    <!-- Soal 25 -->
+    <div class="soal">
+        <p>25. Sebuah kubus besar dibagi menjadi beberapa kubus kecil dengan panjang rusuk 2 cm. Jika jumlah rusuk semua kubus kecil adalah 2.880 cm, maka panjang rusuk kubus besar adalah ... cm.</p>
+        <div class="opsi"><input type="radio" name="q25" value="A"> A. 6</div>
+        <div class="opsi"><input type="radio" name="q25" value="B" required> B. 12</div>
+        <div class="opsi"><input type="radio" name="q25" value="C"> C. 18</div>
+        <div class="opsi"><input type="radio" name="q25" value="D"> D. 24</div>
+    </div>
+
+    <button type="submit" class="btn-submit">Kirim Jawaban</button>
+</form>
+
+<div id="hasil" class="hasil"></div>
+
+<script>
+    // Jawaban benar
+    const kunciJawaban = {
+        q1: 'D', q2: 'B', q3: 'D', q4: 'B', q5: 'B', q6: 'A', q7: 'B', q8: 'B', q9: 'B', q10: 'B',
+        q11: 'B', q12: 'B', q13: 'B', q14: 'B', q15: 'B', q16: 'B', q17: 'B', q18: 'B', q19: 'B', q20: 'B',
+        q21: 'B', q22: 'B', q23: 'B', q24: 'B', q25: 'B'
+    };
+
+    function submitForm(event) {
+        event.preventDefault();
+
+        const formData = new FormData(document.getElementById('form-asesmen'));
+        const data = Object.fromEntries(formData.entries());
+
+        let benar = 0;
+        const jawabanPeserta = {};
+
+        for (let i = 1; i <= 25; i++) {
+            const jawaban = data['q' + i];
+            jawabanPeserta['q' + i] = jawaban || 'kosong';
+            if (jawaban === kunciJawaban['q' + i]) {
+                benar++;
+            }
+        }
+
+        const skor = Math.round((benar / 25) * 100);
+
+        // Simpan ke spreadsheet melalui Google Apps Script
+        const payload = {
+            noAbsen: data.noAbsen,
+            nama: data.nama,
+            kelas: data.kelas,
+            skor: skor,
+            ...jawabanPeserta
+        };
+
+        fetch('https://script.google.com/macros/s/AKfycbyx_PrA-tH2oYtD_g2VgygC_bnLhm4niLOP25DNeVxpcnnYpKrroT8XGFnRDZJP94Reig/exec', {
+            method: 'POST',
+            body: JSON.stringify(payload)
+        })
+        .then(response => response.text())
+        .then(result => {
+            document.getElementById('hasil').innerHTML = `<p>Skor Anda: ${skor}</p>`;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Gagal mengirim jawaban. Silakan coba lagi.');
+        });
+    }
+</script>
+
+</body>
+</html>
